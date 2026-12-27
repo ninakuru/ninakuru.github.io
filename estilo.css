@@ -62,3 +62,5 @@ footer{padding:0;text-align:left}footer::before{content:"";display:block;height:
 .wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;gap:10px;min-height:58px;padding:0 22px 0 17px;border-radius:30px;background:#0b6b4f;color:#fff;border:2px solid #fff;font-weight:700;font-size:1.1rem;text-decoration:none;transition:transform .2s}.wa:hover{transform:translateY(-3px)}.wa svg{width:32px;height:32px}
 .directo{margin-top:16px}.directo a{font-weight:700;color:inherit}[data-vista=pagar] .wa,[data-vista=pedir] .wa{display:none}
 @media(max-width:900px){.wa{right:8px;bottom:max(14px,env(safe-area-inset-bottom));width:54px;min-height:54px;padding:0;justify-content:center}.wa span{display:none}.parada{right:70px}.puntos{bottom:92px}footer .pie{padding-bottom:84px}}
+
+.donde{display:flex;align-items:center;gap:10px;margin:14px 0 0}.donde label{margin:0}.donde select{width:auto;min-width:11rem}.pl .aprox{margin-top:-6px;font-size:.95rem;opacity:.8}
