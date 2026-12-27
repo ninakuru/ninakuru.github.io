@@ -223,7 +223,7 @@
     $('#fGen').onsubmit = e => {
       e.preventDefault(); const wa = $('#gWa').value.replace(/\D/g, ''), err = t => { $('#eGen').textContent = t; };
       const sillas = $$('[data-silla]').map(li => ({ ...n.sillas.find(s => s.id === li.dataset.silla), nombre: $('.s-n', li).value.trim() || li.dataset.silla, activa: $('.s-a', li).checked }));
-      if (wa && !/^9\d{8}$/.test(wa)) return err('El WhatsApp debe tener 9 dígitos y empezar con 9.'); if (!sillas.some(s => s.activa)) return err('Deja al menos un puesto atendiendo.'); err('');
+      if (wa && !(window.FUERA ? /^\d{7,15}$/ : /^9\d{8}$/).test(wa)) return err('El WhatsApp debe tener 9 dígitos y empezar con 9.'); if (!sillas.some(s => s.activa)) return err('Deja al menos un puesto atendiendo.'); err('');
       const ent = (id, a, b, x) => Math.min(b, Math.max(a, Math.round(Number($(id).value)) || x));
       intentar(() => D.guardarNegocio({ sillas, whatsapp: wa, meta: ent('#gMeta', 2, 20, 8), regalo: ent('#gReg', 1, 500, 20), semanasSinVenir: ent('#gSem', 1, 26, 4), msjVolver: $('#gVol').value.trim() || n.msjVolver, msjRecordar: $('#gRec').value.trim() || n.msjRecordar }), 'Guardado.');
     };

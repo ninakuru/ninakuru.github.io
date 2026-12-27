@@ -5,7 +5,7 @@
 (function (raiz) {
   'use strict';
   const L = raiz.Logica;
-  const CLAVE = 'modelo-barberia-demo-v1';
+  const CLAVE = 'modelo-barberia-demo-v1' + (window.FUERA ? '-usd' : '');
   const escuchas = [];
 
   const TODO_EL_DIA = { abre: 600, cierra: 1260 };
@@ -19,12 +19,12 @@
       { id: 's3', nombre: 'Tocador 1', areas: ['salon'], activa: true }, { id: 's4', nombre: 'Tocador 2', areas: ['salon'], activa: true },
       { id: 's5', nombre: 'Cabina', areas: ['spa'], activa: true }
     ],
-    meta: 8, regalo: 20, semanasSinVenir: 4,
+    meta: 8, regalo: window.FUERA ? 5 : 20, semanasSinVenir: 4,
     msjVolver: 'Hola {nombre}, te escribimos de {negocio}. Ya van {semanas} semanas desde tu última visita. ¿Te guardamos una hora esta semana?',
     msjRecordar: 'Hola {nombre}, te recordamos tu cita en {negocio}: {cuando} a las {hora}, {servicio}. Si no puedes venir, avísanos y le damos la hora a otra persona.'
   };
-  const S = (id, area, nombre, precio, dur, detalle, mas) => ({ id, tipo: 'servicio', area, nombre, detalle, precio, dur, dias: null, activo: true, ...mas });
-  const E = (id, areas, nombre, precio, detalle) => ({ id, tipo: 'extra', areas, nombre, detalle, precio, dur: 0, activo: true });
+  const S = (id, area, nombre, precio, dur, detalle, mas) => ({ id, tipo: 'servicio', area, nombre, detalle, precio: window.FUERA ? Math.round(precio / 2) / 2 : precio, dur, dias: null, activo: true, ...mas });
+  const E = (id, areas, nombre, precio, detalle) => ({ id, tipo: 'extra', areas, nombre, detalle, precio: window.FUERA ? Math.round(precio / 2) / 2 : precio, dur: 0, activo: true });
   const SERVICIOS = [
     S('corte', 'barberia', 'Corte', 20, 30, 'Máquina y tijera, con contornos y nuca limpios.'),
     S('degradado', 'barberia', 'Degradado', 25, 60, 'De la piel al volumen sin que se note el salto entre guías.'),

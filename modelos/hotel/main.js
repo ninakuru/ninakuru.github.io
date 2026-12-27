@@ -691,8 +691,8 @@
     const bad = [];
     if (!d.ll || d.ll < today()) bad.push([f.ll, 'Elige una fecha de llegada desde hoy.']);
     if (d.nombre.length < 3) bad.push([f.nom, 'Escribe tu nombre.']);
-    if (!/^9\d{8}$/.test(d.cel)) bad.push([f.cel, 'El celular debe tener 9 dígitos y empezar con 9.']);
-    if (d.factura && !/^\d{11}$/.test(d.ruc)) bad.push([f.ruc, 'El RUC tiene 11 dígitos.']);
+    if (!(window.FUERA ? /^\d{7,15}$/ : /^9\d{8}$/).test(d.cel)) bad.push([f.cel, 'El celular debe tener 9 dígitos y empezar con 9.']);
+    if (d.factura && !(window.FUERA ? /^\d{6,15}$/ : /^\d{11}$/).test(d.ruc)) bad.push([f.ruc, 'El RUC tiene 11 dígitos.']);
     bad.forEach(([el]) => el.classList.add('is-bad'));
     f.err.textContent = bad.map(b => b[1]).join(' ');
     if (bad.length) bad[0][0].focus();

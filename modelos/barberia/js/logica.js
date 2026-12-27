@@ -24,7 +24,7 @@
   const hora = m => { const h = Math.floor(m / 60); return `${h % 12 || 12}:${dos(m % 60)} ${h < 12 ? 'a. m.' : 'p. m.'}`; };
   const aMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
   const aHHMM = m => `${dos(Math.floor(m / 60))}:${dos(m % 60)}`;
-  const soles = n => 'S/\u00a0' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  const soles = n => (window.FUERA ? '$\u00a0' : 'S/\u00a0') + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 
   const durTexto = d => d < 60 ? `${d} min` : `${Math.floor(d / 60)} h${d % 60 ? ` ${d % 60}` : ''}`;
   const AREAS = [['barberia', 'Barbería'], ['salon', 'Salón'], ['spa', 'Spa']];
@@ -136,7 +136,7 @@
   }
 
   const llenar = (plantilla, v) => plantilla.replace(/\{(\w+)\}/g, (t, k) => v[k] !== undefined ? v[k] : t);
-  const telValido = t => /^(9\d{8}|000000\d{3})$/.test(t);
+  const telValido = t => (window.FUERA ? /^\d{7,15}$/ : /^(9\d{8}|000000\d{3})$/).test(t);
   const esMuestra = t => /^000000/.test(t);
 
   const enlaceWa = (tel, texto) => `https://wa.me/${tel && !esMuestra(tel) ? '51' + tel : ''}?text=${encodeURIComponent(texto)}`;
